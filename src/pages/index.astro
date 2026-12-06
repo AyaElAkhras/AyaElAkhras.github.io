@@ -692,6 +692,7 @@ const news = [
         .research-papers { gap: .35rem .75rem; }
         .research-papers-label { flex-basis: 100%; }
       }
+      #news, #news * { font-weight: 400 !important; }
     </style>
   </head>
 
@@ -703,12 +704,12 @@ const news = [
 
         <nav class="navlinks portfolio-tabs" aria-label="Portfolio sections">
           <a href="#news">News</a>
+          <a href="#awards">Awards</a>
           <a href="#research">Research</a>
           <a href="#publications">Publications</a>
-          <a href="#awards">Awards</a>
-          <a href="#teaching">Teaching &amp; Mentorship</a>
           <a href="#talks">Invited Talks</a>
           <a href="#service">Academic Service</a>
+          <a href="#teaching">Teaching &amp; Mentorship</a>
           <a href="#contact">Contact</a>
         </nav>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">☾ Dark</button>
@@ -811,9 +812,9 @@ const news = [
                   <div class="news-text">
 
                     {item.heading && (
-                      <strong class="news-heading">
+                      <span class="news-heading">
                         {item.heading}
-                      </strong>
+                      </span>
                     )}
 
                     <span>{item.text}</span>
@@ -851,91 +852,6 @@ const news = [
 
         </div>
 
-      </section>
-
-      <!-- Research -->
-      <section id="research">
-        <div class="wrapper section-grid">
-          <h2>Research</h2>
-          <div class="items research-projects">
-            <article class="item">
-              <h3>Instruction-level parallelism in dataflow circuits</h3>
-              <p class="muted">
-                Exploiting <strong>control dependence</strong> to deliver data tokens earlier
-                and enable more aggressive <strong>out-of-order execution</strong> in
-                dynamically scheduled circuits generated from sequential programs.
-              </p>
-              <div class="research-papers" aria-label="Related publications">
-                <span class="research-papers-label">Related papers</span>
-                <a href={publications[5].url} target="_blank" rel="noopener noreferrer">FPL ’22 · Fast Token Delivery ↗</a>
-                <a href={publications[3].url} target="_blank" rel="noopener noreferrer">FPGA ’24 · Survival of the Fastest ↗</a>
-              </div>
-            </article>
-
-            <article class="item">
-              <h3>Memory-level parallelism and access reordering</h3>
-              <p class="muted">
-                Designing lightweight interfaces to spatial load-store queues
-                and custom memory-reordering circuits that expose
-                <strong>memory-level parallelism</strong> without relying on conventional
-                centralized load-store queues.
-              </p>
-              <div class="research-papers" aria-label="Related publications">
-                <span class="research-papers-label">Related papers</span>
-                <a href={publications[4].url} target="_blank" rel="noopener noreferrer">FPGA ’23 · Straight to the Queue ↗</a>
-                <a href={publications[1].url} target="_blank" rel="noopener noreferrer">FPGA ’26 · Out with LSQs ↗</a>
-              </div>
-            </article>
-
-            <article class="item">
-              <h3>Fine-grained out-of-order execution</h3>
-              <p class="muted">
-                Introducing <strong>tagging mechanisms</strong> and circuit transformations
-                that enable multiple independent execution contexts to progress
-                simultaneously, bringing <strong>multithreading</strong> to dataflow circuits.
-              </p>
-              <div class="research-papers" aria-label="Related publications">
-                <span class="research-papers-label">Related paper</span>
-                <a href={publications[3].url} target="_blank" rel="noopener noreferrer">FPGA ’24 · Survival of the Fastest ↗</a>
-              </div>
-            </article>
-
-            <article class="item">
-              <h3>Formal verification of dataflow circuits</h3>
-              <p class="muted">
-                Collaborating with researchers at EPFL and ETH Zürich to establish
-                the correctness of circuit transformations and out-of-order execution
-                techniques through <strong>model checking</strong> and
-                <strong>Lean-based formal proofs</strong>.
-              </p>
-              <div class="research-papers" aria-label="Related publications">
-                <span class="research-papers-label">Related papers</span>
-                <a href={publications[2].url} target="_blank" rel="noopener noreferrer">ASPLOS ’25 · ElasticMiter ↗</a>
-                <a href={publications[0].url} target="_blank" rel="noopener noreferrer">ASPLOS ’26 · Graphiti ↗</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Publications -->
-      <section id="publications">
-        <div class="wrapper section-grid">
-          <h2>Publications</h2>
-          <div class="items">
-            {publications.map((pub) => (
-              <article class="item">
-                <div class="item-meta">{pub.year} · {pub.venue}</div>
-                <h3>{pub.title}</h3>
-                <p class="muted">{pub.authors}</p>
-                {pub.recognition && <p class="muted"><strong>{pub.recognition}</strong></p>}
-                <div class="news-links">
-                  <a class="news-link" href={pub.url} target="_blank" rel="noopener noreferrer">Paper ↗</a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
       </section>
 
       <!-- Awards -->
@@ -987,27 +903,83 @@ const news = [
         </div>
       </section>
 
-      <!-- Teaching & mentorship -->
-      <section id="teaching">
+      <!-- Research -->
+      <section id="research">
         <div class="wrapper section-grid">
-          <h2>Teaching &amp; Mentorship</h2>
+          <h2>Research</h2>
+          <div class="items research-projects">
+            <article class="item">
+              <h3>Instruction-level parallelism in dataflow circuits</h3>
+              <p class="muted">
+                Exploiting <strong>control dependence</strong> to deliver data tokens earlier
+                and enable more aggressive <strong>out-of-order execution</strong> in
+                dynamically scheduled circuits generated from sequential programs.
+              </p>
+              <div class="research-papers" aria-label="Related publications">
+                <span class="research-papers-label">Related papers</span>
+                <a href={publications[5].url} target="_blank" rel="noopener noreferrer">FPL ’22 · Fast Token Delivery ↗</a>
+                <a href={publications[3].url} target="_blank" rel="noopener noreferrer">FPGA ’24 · Survival of the Fastest ↗</a>
+              </div>
+            </article>
+
+            <article class="item">
+              <h3>Memory-level parallelism and access reordering</h3>
+              <p class="muted">
+                Designing lightweight interfaces to spatial load-store queues
+                and custom memory-reordering circuits that expose{" "}<strong>memory-level parallelism</strong> without relying on conventional
+                centralized load-store queues.
+              </p>
+              <div class="research-papers" aria-label="Related publications">
+                <span class="research-papers-label">Related papers</span>
+                <a href={publications[4].url} target="_blank" rel="noopener noreferrer">FPGA ’23 · Straight to the Queue ↗</a>
+                <a href={publications[1].url} target="_blank" rel="noopener noreferrer">FPGA ’26 · Out with LSQs ↗</a>
+              </div>
+            </article>
+
+            <article class="item">
+              <h3>Fine-grained out-of-order execution</h3>
+              <p class="muted">
+                Introducing <strong>tagging mechanisms</strong> and circuit transformations
+                that enable multiple independent execution contexts to progress
+                simultaneously, bringing <strong>multithreading</strong> to dataflow circuits.
+              </p>
+              <div class="research-papers" aria-label="Related publications">
+                <span class="research-papers-label">Related paper</span>
+                <a href={publications[3].url} target="_blank" rel="noopener noreferrer">FPGA ’24 · Survival of the Fastest ↗</a>
+              </div>
+            </article>
+
+            <article class="item">
+              <h3>Formal verification of dataflow circuits</h3>
+              <p class="muted">
+                Collaborating with researchers at EPFL and ETH Zürich to establish
+                the correctness of circuit transformations and out-of-order execution
+                techniques through <strong>model checking</strong> and{" "}<strong>Lean-based formal proofs</strong>.
+              </p>
+              <div class="research-papers" aria-label="Related publications">
+                <span class="research-papers-label">Related papers</span>
+                <a href={publications[2].url} target="_blank" rel="noopener noreferrer">ASPLOS ’25 · ElasticMiter ↗</a>
+                <a href={publications[0].url} target="_blank" rel="noopener noreferrer">ASPLOS ’26 · Graphiti ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Publications -->
+      <section id="publications">
+        <div class="wrapper section-grid">
+          <h2>Publications</h2>
           <div class="items">
-            <article class="item">
-              <h3>Teaching assistance · EPFL</h3>
-              <div class="item-meta">2021–2025 · Computer Architecture I and II</div>
-              <p class="muted">Guided more than 200 bachelor's students through VHDL, Verilog, Nios II, and RISC-V assembly labs; co-designed midterm and final examinations.</p>
-            </article>
-            <article class="item">
-              <h3>Teaching assistance · American University in Cairo</h3>
-              <div class="item-meta">2018 · Computer Organization and Assembly Language Programming</div>
-              <p class="muted">Delivered tutorials introducing bachelor's students to MIPS assembly language.</p>
-            </article>
-            <h3>Project supervision at EPFL</h3>
-            {studentProjects.map((project) => (
+            {publications.map((pub) => (
               <article class="item">
-                <div class="item-meta">{project.period} · {project.role}</div>
-                <h3>{project.name}</h3>
-                <p class="muted">{project.detail}</p>
+                <div class="item-meta">{pub.year} · {pub.venue}</div>
+                <h3>{pub.title}</h3>
+                <p class="muted">{pub.authors}</p>
+                {pub.recognition && <p class="muted"><strong>{pub.recognition}</strong></p>}
+                <div class="news-links">
+                  <a class="news-link" href={pub.url} target="_blank" rel="noopener noreferrer">Paper ↗</a>
+                </div>
               </article>
             ))}
           </div>
@@ -1042,6 +1014,10 @@ const news = [
           <h2>Academic Service</h2>
           <div class="items">
             <article class="item">
+              <h3>Technical Program Committee Member</h3>
+              <p class="muted">Design Automation Conference (DAC 2026)</p>
+            </article>
+            <article class="item">
               <h3>EPFL doctoral admissions prefiltering committee</h3>
               <p class="muted">Evaluated doctoral applicants to EPFL's Ph.D. program.</p>
             </article>
@@ -1049,14 +1025,33 @@ const news = [
               <h3>Ph.D. application mentoring · EPFL</h3>
               <p class="muted">Supported prospective doctoral applicants by reviewing their application materials.</p>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Teaching & mentorship -->
+      <section id="teaching">
+        <div class="wrapper section-grid">
+          <h2>Teaching &amp; Mentorship</h2>
+          <div class="items">
             <article class="item">
-              <h3>Primary reviewer · Journals</h3>
-              <p class="muted">ACM Transactions on Design Automation of Electronic Systems (TODAES); IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (TCAD).</p>
+              <h3>Teaching assistance · EPFL</h3>
+              <div class="item-meta">2021–2025 · Computer Architecture I and II</div>
+              <p class="muted">Guided more than 200 bachelor's students through VHDL, Verilog, Nios II, and RISC-V assembly labs; co-designed midterm and final examinations.</p>
             </article>
             <article class="item">
-              <h3>Secondary reviewer · Conferences</h3>
-              <p class="muted">ACM/IEEE International Conference on Computer-Aided Design (ICCAD); ACM International Symposium on Field-Programmable Gate Arrays (FPGA); IEEE International Conference on Field-Programmable Logic and Applications (FPL); IEEE Symposium on Field-Programmable Custom Computing Machines (FCCM).</p>
+              <h3>Teaching assistance · American University in Cairo</h3>
+              <div class="item-meta">2018 · Computer Organization and Assembly Language Programming</div>
+              <p class="muted">Delivered tutorials introducing bachelor's students to MIPS assembly language.</p>
             </article>
+            <h3>Project supervision at EPFL</h3>
+            {studentProjects.map((project) => (
+              <article class="item">
+                <div class="item-meta">{project.period} · {project.role}</div>
+                <h3>{project.name}</h3>
+                <p class="muted">{project.detail}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
