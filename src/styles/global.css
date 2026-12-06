@@ -213,3 +213,18 @@ main, .wrapper, .section-grid, .items { min-width: 0; }
   .news-links { gap: 7px; }
   .news-link { min-height: 36px; }
 }
+
+/* Independent section scrolling on desktop; retain normal mobile page flow. */
+@media (min-width: 761px) {
+  .section-grid > h2 + div {
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-width: 0;
+    align-self: start;
+    align-content: start;
+    scrollbar-width: thin;
+    scrollbar-color: var(--portfolio-muted, #6b6b6b) transparent;
+    padding-right: 8px;
+  }
+}
