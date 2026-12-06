@@ -700,20 +700,27 @@ const news = [
       }
       #news .news, #news .news * { font-weight: 400 !important; }
 
-      /* Subtle Alpine landscape behind the introduction only. */
+      /* Elevated Alpine landscape, extending to the viewport's right edge. */
       .hero { position: relative; isolation: isolate; }
       .hero::before {
         content: "";
         position: absolute;
-        inset: 0;
+        top: 0;
+        left: 0;
+        right: calc((100% - 100vw + var(--scrollbar-gutter, 0px)) / 2);
+        height: 100%;
         z-index: -1;
         pointer-events: none;
-        background: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20680%20340%22%20preserveAspectRatio%3D%22xMaxYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fade%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.35%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.12%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22white%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22v%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.6%22%2F%3E%3Cstop%20offset%3D%22.2%22%20stop-color%3D%22white%22%2F%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22white%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cmask%20id%3D%22h%22%3E%3Crect%20width%3D%22680%22%20height%3D%22340%22%20fill%3D%22url(%23fade)%22%2F%3E%3C%2Fmask%3E%3Cmask%20id%3D%22b%22%3E%3Crect%20width%3D%22680%22%20height%3D%22340%22%20fill%3D%22url(%23v)%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23h)%22%3E%3Cg%20mask%3D%22url(%23b)%22%3E%3Cpath%20d%3D%22M140%20340%20L245%20243%20268%20215%20284%20222%20308%20182%20325%20193%20350%20153%20369%20174%20389%20148%20406%20175%20423%20155%20448%20114%20462%2097%20476%20129%20487%20136%20504%20159%20521%20141%20538%20108%20551%2078%20562%2094%20570%20119%20588%20133%20604%20169%20619%20158%20640%20193%20656%20185%20680%20214%20680%20340Z%22%20fill%3D%22%23d2dfed%22%2F%3E%3Cpath%20d%3D%22M448%20114%20L462%2097%20476%20129%20487%20136%20504%20159%20480%20143%20465%20119%20457%20140%20439%20151Z%20M521%20141%20L538%20108%20551%2078%20562%2094%20570%20119%20588%20133%20604%20169%20575%20144%20555%20107%20546%20138%20534%20132%20519%20160Z%22%20fill%3D%22%23f8fbff%22%2F%3E%3Cpath%20d%3D%22M462%2097%20L465%20119%20481%20167%20494%20191%20510%20224%20477%20195%20459%20151%20447%20184%20439%20151Z%20M551%2078%20L555%20107%20575%20144%20582%20180%20609%20212%20570%20187%20552%20147%20535%20180%20546%20138Z%22%20fill%3D%22%23b9cddd%22%20opacity%3D%22.65%22%2F%3E%3Cpath%20d%3D%22M220%20340%20L330%20265%20351%20248%20369%20254%20393%20224%20407%20230%20433%20202%20452%20225%20469%20239%20497%20213%20514%20181%20529%20198%20542%20211%20558%20236%20580%20217%20601%20185%20616%20205%20636%20216%20652%20242%20680%20255%20680%20340Z%22%20fill%3D%22%23b9cddd%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M497%20213%20L514%20181%20529%20198%20542%20211%20518%20201%20508%20225Z%20M580%20217%20L601%20185%20616%20205%20636%20216%20610%20208%20601%20202%20590%20225Z%22%20fill%3D%22%23f1f6fc%22%2F%3E%3Cpath%20d%3D%22M280%20340%20L391%20288%20420%20268%20444%20275%20471%20250%20489%20259%20521%20241%20539%20260%20563%20274%20589%20252%20609%20263%20634%20245%20656%20265%20680%20274%20680%20340Z%22%20fill%3D%22%23b4c8db%22%20opacity%3D%22.5%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E') no-repeat right top / min(100%, 980px) auto;
-        opacity: .48;
+        background: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20720%20240%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22h%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.42%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.05%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22white%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22v%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%22.2%22%20stop-color%3D%22white%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22white%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cmask%20id%3D%22a%22%3E%3Crect%20width%3D%22720%22%20height%3D%22240%22%20fill%3D%22url(%23h)%22%2F%3E%3C%2Fmask%3E%3Cmask%20id%3D%22b%22%3E%3Crect%20width%3D%22720%22%20height%3D%22240%22%20fill%3D%22url(%23v)%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23a)%22%3E%3Cg%20mask%3D%22url(%23b)%22%3E%3Cpath%20d%3D%22M265%20215%20L350%20131%20374%20108%20390%20121%20415%2085%20432%2098%20459%2059%20477%2077%20493%2048%20510%2069%20528%2046%20549%2013%20560%2029%20573%2049%20590%2068%20604%2055%20626%2020%20639%204%20655%2027%20667%2037%20680%2062%20695%2051%20720%2082%20720%20240%20265%20240Z%22%20fill%3D%22%23dae5f0%22%2F%3E%3Cpath%20d%3D%22M528%2046%20L549%2013%20560%2029%20573%2049%20590%2068%20562%2049%20550%2029%20538%2051Z%20M604%2055%20L626%2020%20639%204%20655%2027%20667%2037%20680%2062%20648%2038%20638%2019%20624%2043Z%22%20fill%3D%22%23f8fbff%22%2F%3E%3Cpath%20d%3D%22M549%2013%20L550%2029%20562%2049%20578%2090%20600%20113%20565%2095%20546%2062%20531%2081%20538%2051Z%20M639%204%20L638%2019%20648%2038%20672%2094%20696%20119%20660%2098%20635%2058%20624%2075Z%22%20fill%3D%22%23bdcfe1%22%20opacity%3D%22.65%22%2F%3E%3Cpath%20d%3D%22M330%20215%20L410%20161%20442%20122%20465%20140%20489%20105%20510%20131%20533%20116%20555%20146%20580%20107%20601%20128%20625%2092%20646%20117%20671%20103%20694%20131%20720%20115%20720%20240%20330%20240Z%22%20fill%3D%22%23c6d7e8%22%20opacity%3D%22.6%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E') no-repeat right -18px / min(1100px, 100%) auto;
+        opacity: .65;
       }
-      :root[data-theme="dark"] .hero::before { opacity: .09; }
+      @supports (width: 100dvw) {
+        .hero::before { right: calc((100% - 100dvw) / 2); }
+      }
+      html { overflow-x: clip; }
+      :root[data-theme="dark"] .hero::before { opacity: .12; }
       @media (max-width: 760px) {
-        .hero::before { background-size: 145% auto; opacity: .25; }
+        .hero::before { right: 0; background-position: right top; background-size: 145% auto; opacity: .25; }
         :root[data-theme="dark"] .hero::before { opacity: .07; }
       }
     </style>
