@@ -81,15 +81,15 @@ const publications = [
 
 // Teaching, supervision, talks and professional service from the latest CV.
 const studentProjects = [
-  { period: '2025–2026', name: 'Yuan Qin', role: 'M.Sc. thesis', detail: 'Improved the robustness of Fast Token Delivery by using Binary Decision Diagrams (BDDs) to represent complex control flow decisions.' },
-  { period: '2025', name: 'Zeinab Pourgheisari', role: 'Three-month internship', detail: 'Extended the Gated Single Assignment MLIR library to support loops with multiple exits.' },
-  { period: '2024–2025', name: 'Giacomo Sansone', role: 'M.Sc. thesis', detail: 'Studied where out-of-order execution is beneficial and implemented Fast Token Delivery in MLIR.' },
-  { period: '2024–2025', name: 'Dana Kossaybati', role: 'Six-month internship', detail: 'Automated tagged-component generation and implemented an MLIR transformation for out-of-order execution.' },
-  { period: '2024', name: 'Anushka Allawadi', role: 'One-month internship', detail: 'Implemented an MLIR pattern-matching rewriter for dataflow circuit optimization.' },
-  { period: '2023', name: 'Teodor Cvijović', role: 'Two-month internship', detail: 'Implemented a control-dependence analysis pass in MLIR.' },
-  { period: '2023', name: 'Ahmed Salem', role: 'Three-month internship', detail: 'Experimented with a VHDL library of tagged dataflow components.' },
-  { period: '2023', name: 'Gianluca Radi', role: 'Semester project', detail: 'Implemented loop disordering and extended circuit interfaces to support multithreading.' },
-  { period: '2022', name: 'Riya Sawhney', role: 'Two-month internship', detail: 'Researched a load–store queue interface to exploit dataflow parallelism.' }
+  { period: '2025–2026', name: 'Yuan Qin', role: 'M.Sc. Thesis', detail: 'Improved the robustness of Fast Token Delivery by using Binary Decision Diagrams (BDDs) to represent complex control flow decisions.' },
+  { period: '2025', name: 'Zeinab Pourgheisari', role: 'Three-Month Internship', detail: 'Extended the Gated Single Assignment MLIR library to support loops with multiple exits.' },
+  { period: '2024–2025', name: 'Giacomo Sansone', role: 'M.Sc. Thesis', detail: 'Studied where out-of-order execution is beneficial and implemented Fast Token Delivery in MLIR.' },
+  { period: '2024–2025', name: 'Dana Kossaybati', role: 'Six-Month Internship', detail: 'Automated tagged-component generation and implemented an MLIR transformation for out-of-order execution.' },
+  { period: '2024', name: 'Anushka Allawadi', role: 'One-Month Internship', detail: 'Implemented an MLIR pattern-matching rewriter for dataflow circuit optimization.' },
+  { period: '2023', name: 'Teodor Cvijović', role: 'Two-Month Internship', detail: 'Implemented a control-dependence analysis pass in MLIR.' },
+  { period: '2023', name: 'Ahmed Salem', role: 'Three-Month Internship', detail: 'Experimented with a VHDL library of tagged dataflow components.' },
+  { period: '2023', name: 'Gianluca Radi', role: 'Semester Project', detail: 'Implemented loop disordering and extended circuit interfaces to support multithreading.' },
+  { period: '2022', name: 'Riya Sawhney', role: 'Two-Month Internship', detail: 'Researched a load–store queue interface to exploit dataflow parallelism.' }
 ];
 
 const talks = [
@@ -293,6 +293,7 @@ const news = [
 <html lang="en">
 
   <head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ayatallah Elakhras</title>
@@ -1015,11 +1016,11 @@ const news = [
               <p class="muted">Design Automation Conference (DAC 2026)</p>
             </article>
             <article class="item">
-              <h3>EPFL doctoral admissions prefiltering committee</h3>
+              <h3>EPFL Doctoral Admissions Prefiltering Committee</h3>
               <p class="muted">Evaluated doctoral applicants to EPFL's Ph.D. program.</p>
             </article>
             <article class="item">
-              <h3>Ph.D. application mentoring · EPFL</h3>
+              <h3>Ph.D. Application Mentoring · EPFL</h3>
               <p class="muted">Supported prospective doctoral applicants by reviewing their application materials.</p>
             </article>
           </div>
@@ -1032,16 +1033,16 @@ const news = [
           <h2>Teaching &amp; Mentorship</h2>
           <div class="items">
             <article class="item">
-              <h3>Teaching assistance · EPFL</h3>
+              <h3>Teaching Assistance · EPFL</h3>
               <div class="item-meta">2021–2025 · Computer Architecture I and II</div>
               <p class="muted">Guided more than 200 bachelor's students through VHDL, Verilog, Nios II, and RISC-V assembly labs; co-designed midterm and final examinations.</p>
             </article>
             <article class="item">
-              <h3>Teaching assistance · American University in Cairo</h3>
+              <h3>Teaching Assistance · American University in Cairo</h3>
               <div class="item-meta">2018 · Computer Organization and Assembly Language Programming</div>
               <p class="muted">Delivered tutorials introducing bachelor's students to MIPS assembly language.</p>
             </article>
-            <h3>Project supervision at EPFL</h3>
+            <h3>Project Supervision at EPFL</h3>
             {studentProjects.map((project) => (
               <article class="item">
                 <div class="item-meta">{project.period} · {project.role}</div>
